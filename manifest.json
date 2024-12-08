@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Button Hider",
+  "version": "1.0",
+  "description": "Hide certain buttons on Instagram.",
+  "permissions": [
+      "activeTab",
+      "scripting",
+      "storage"
+  ],
+  "background": {
+      "service_worker": "background.js"
+  },
+  "action": {
+      "default_popup": "popup.html"
+  },
+  "content_scripts": [
+      {
+          "matches": ["*://www.instagram.com/*"],
+          "js": ["content.js"]
+      }
+  ],
+  "host_permissions": ["*://www.instagram.com/*"]
+}
