@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
         reels: document.getElementById('reels'),
         feed: document.getElementById('feed'),
         suggestedUsers: document.getElementById('suggested-users'),
-        moreAndThreads: document.getElementById('more')
+        moreAndThreads: document.getElementById('more'),
+        termsAndConditions: document.getElementById('termsAndConditions')
     };
 
     // Lade die gespeicherten Einstellungen und setze die Checkboxen
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         checkboxes.feed.checked = buttons.feed !== false;
         checkboxes.suggestedUsers.checked = buttons.suggestedUsers !== false;
         checkboxes.moreAndThreads.checked = buttons.moreAndThreads !== false;
+        checkboxes.termsAndConditions.checked = buttons.termsAndConditions !== false;
     });
 
     // Funktion, um die Änderungen sofort anzuwenden und zu speichern
@@ -24,7 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
             reels: checkboxes.reels.checked,
             feed: checkboxes.feed.checked,
             suggestedUsers: checkboxes.suggestedUsers.checked,
-            moreAndThreads: checkboxes.moreAndThreads.checked
+            moreAndThreads: checkboxes.moreAndThreads.checked,
+            termsAndConditions: checkboxes.termsAndConditions.checked
         };
 
         // Speichere die Einstellungen in Chrome Storage
@@ -42,4 +45,5 @@ document.addEventListener('DOMContentLoaded', () => {
     checkboxes.feed.addEventListener('change', updateSettings);
     checkboxes.suggestedUsers.addEventListener('change', updateSettings);
     checkboxes.moreAndThreads.addEventListener('change', updateSettings);
+    checkboxes.termsAndConditions.addEventListener('change', updateSettings);
 });
