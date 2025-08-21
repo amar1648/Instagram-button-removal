@@ -1,13 +1,19 @@
 // Funktion zum Ausblenden der Buttons basierend auf den Einstellungen
 function hideInstagramButtons(buttonSettings) {
     const buttonsToHide = [
-        { selector: "a[href='/explore/']", name: "Entdecken", settingKey: 'explore' },
-        { selector: "a[href='/reels/']", name: "Reels", settingKey: 'reels' },
-        { selector: "div.x9f619.xjbqb8w.x78zum5.x168nmei.x13lgxp2.x5pf9jr.xo71vjh.x1uhb9sk.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x6s0dn4.x1oa3qoh.x1nhvcw1", name: "Feed", settingKey: 'feed' },
-        { selector: "div.x1dr59a3.x13vifvy.x3hkoc4.x6bx242", name: "Vorgeschlagene Benutzer", settingKey: 'suggestedUsers' },
-        { selector: "div.x9f619.xjbqb8w.x78zum5.x168nmei.x13lgxp2.x5pf9jr.xo71vjh.x5u0ere.x1n2onr6.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x1qjc9v5.x1oa3qoh.x1nhvcw1", name: "Nutzungsbedingungen", settingKey: 'termsAndConditions' },
-        { selector: "div.xl5mz7h.xhuyl8g", name: "Mehr und Threads", settingKey: 'moreAndThreads' }
-    ];
+        { name: "Entdecken", settingKey: 'explore', 
+            selector: "a[href='/explore/']"},
+        { name: "Reels", settingKey: 'reels', 
+            selector: "a[href='/reels/']"},
+        { name: "Mehr und Threads", settingKey: 'moreAndThreads', 
+            selector: "div.xl5mz7h.xhuyl8g"},
+        { name: "Feed", settingKey: 'feed', 
+            selector: "div.xdj266r.x14z9mp.xat24cr.x1lziwak.xexx8yu.xyri2b.x18d9i69.x1c1uobl.x9f619.xf68679.x5lhr3w.xjbqb8w.x78zum5.x15mokao.x1ga7v0g.x16uus16.xbiv7yw.x1uhb9sk.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x1qjc9v5.x1oa3qoh.x1nhvcw1"},
+        { name: "Vorgeschlagene Benutzer", settingKey: 'suggestedUsers', 
+            selector: "div.x14z9mp.xat24cr.x1lziwak.xexx8yu.xyri2b.x18d9i69.x1c1uobl.x9f619.xjbqb8w.x78zum5.x15mokao.x1ga7v0g.x16uus16.xbiv7yw.xseo6mj.x1uhb9sk.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x1qjc9v5.x1oa3qoh.x1nhvcw1"},
+        // { name: "Nutzungsbedingungen", settingKey: 'termsAndConditions', 
+        //     selector: ""},
+        ];
 
     buttonsToHide.forEach(item => {
         const element = document.querySelector(item.selector);
