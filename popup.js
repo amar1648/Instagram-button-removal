@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
         moreAndThreads: document.getElementById('more'),
         feed: document.getElementById('feed'),
         suggestedUsers: document.getElementById('suggested-users'),
-        // termsAndConditions: document.getElementById('termsAndConditions')
+        termsAndConditions: document.getElementById('termsAndConditions'),
+        lastMessages: document.getElementById('lastMessages')
     };
 
     // Lade die gespeicherten Einstellungen und setze die Checkboxen
@@ -16,7 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
         checkboxes.feed.checked = buttons.feed !== false;
         checkboxes.suggestedUsers.checked = buttons.suggestedUsers !== false;
         checkboxes.moreAndThreads.checked = buttons.moreAndThreads !== false;
-        // checkboxes.termsAndConditions.checked = buttons.termsAndConditions !== false;
+        checkboxes.termsAndConditions.checked = buttons.termsAndConditions !== false;
+        checkboxes.lastMessages.checked = buttons.lastMessages !== false;
     });
 
     // Funktion, um die Änderungen sofort anzuwenden und zu speichern
@@ -27,7 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
             feed: checkboxes.feed.checked,
             suggestedUsers: checkboxes.suggestedUsers.checked,
             moreAndThreads: checkboxes.moreAndThreads.checked,
-            // termsAndConditions: checkboxes.termsAndConditions.checked
+            termsAndConditions: checkboxes.termsAndConditions.checked,
+            lastMessages: checkboxes.lastMessages.checked
         };
 
         // Speichere die Einstellungen in Chrome Storage
@@ -45,5 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
     checkboxes.moreAndThreads.addEventListener('change', updateSettings);
     checkboxes.feed.addEventListener('change', updateSettings);
     checkboxes.suggestedUsers.addEventListener('change', updateSettings);
-    // checkboxes.termsAndConditions.addEventListener('change', updateSettings);
+    checkboxes.termsAndConditions.addEventListener('change', updateSettings);
+    checkboxes.lastMessages.addEventListener('change', updateSettings);
 });
