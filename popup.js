@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lastMessages: document.getElementById('lastMessages')
     };
 
-    // Lade die gespeicherten Einstellungen und setze die Checkboxen
+    // Load the saved settings and set the checkboxes
     chrome.storage.sync.get(['buttons'], (result) => {
         const buttons = result.buttons || {};
         checkboxes.explore.checked = buttons.explore !== false;
@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         checkboxes.lastMessages.checked = buttons.lastMessages !== false;
     });
 
-    // Funktion, um die Änderungen sofort anzuwenden und zu speichern
     function updateSettings() {
         const buttons = {
             explore: checkboxes.explore.checked,
@@ -36,16 +35,14 @@ document.addEventListener('DOMContentLoaded', () => {
             lastMessages: checkboxes.lastMessages.checked
         };
 
-        // Speichere die Einstellungen in Chrome Storage
+        // Save the settings in Chrome Storage
         chrome.storage.sync.set({ buttons }, () => {
-            // Sende die aktualisierten Einstellungen direkt an das Content-Script
             chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
                 chrome.tabs.sendMessage(tabs[0].id, { action: 'updateSettings', buttons });
             });
         });
     }
 
-    // Event Listener für Änderungen an den Checkboxen
     checkboxes.explore.addEventListener('change', updateSettings);
     checkboxes.reels.addEventListener('change', updateSettings);
     checkboxes.create.addEventListener('change', updateSettings);
