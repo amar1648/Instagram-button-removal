@@ -5,6 +5,8 @@ function hideInstagramButtons(buttonSettings) {
             selector: "a[href='/explore/']"},
         { name: "Reels", settingKey: 'reels', 
             selector: "a[href='/reels/']"},
+        { name: "Erstellen", settingKey: 'create', 
+            selector: '[aria-describedby="_R_2crillj5bn6b5ipam_"]'}, // <-- Selector für 'Erstellen' hier eintragen
         { name: "Mehr und Threads", settingKey: 'moreAndThreads', 
             selector: "div.xl5mz7h.xhuyl8g"},
         { name: "Feed", settingKey: 'feed', 
