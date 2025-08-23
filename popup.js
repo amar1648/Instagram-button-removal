@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkboxes = {
         explore: document.getElementById('explore'),
         reels: document.getElementById('reels'),
-        create: document.getElementById('create'),
+        // create: document.getElementById('create'),
         moreAndThreads: document.getElementById('more'),
         feed: document.getElementById('feed'),
         suggestedUsers: document.getElementById('suggested-users'),
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const buttons = result.buttons || {};
         checkboxes.explore.checked = buttons.explore !== false;
         checkboxes.reels.checked = buttons.reels !== false;
-        checkboxes.create.checked = buttons.create !== false;
+        // checkboxes.create.checked = buttons.create !== false;
         checkboxes.feed.checked = buttons.feed !== false;
         checkboxes.suggestedUsers.checked = buttons.suggestedUsers !== false;
         checkboxes.moreAndThreads.checked = buttons.moreAndThreads !== false;
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const buttons = {
             explore: checkboxes.explore.checked,
             reels: checkboxes.reels.checked,
-            create: checkboxes.create.checked,
+            // create: checkboxes.create.checked,
             feed: checkboxes.feed.checked,
             suggestedUsers: checkboxes.suggestedUsers.checked,
             moreAndThreads: checkboxes.moreAndThreads.checked,
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     checkboxes.explore.addEventListener('change', updateSettings);
     checkboxes.reels.addEventListener('change', updateSettings);
-    checkboxes.create.addEventListener('change', updateSettings);
+    // checkboxes.create.addEventListener('change', updateSettings);
     checkboxes.moreAndThreads.addEventListener('change', updateSettings);
     checkboxes.feed.addEventListener('change', updateSettings);
     checkboxes.suggestedUsers.addEventListener('change', updateSettings);
