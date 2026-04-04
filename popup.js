@@ -1,3 +1,44 @@
+const languages = {
+    en: {
+        title: "Hide Buttons",
+        explore: "Explore",
+        reels: "Reels",
+        create: "Create",
+        more: "More and Threads",
+        feed: "Feed",
+        suggestedUsers: "Suggested Users",
+        termsAndConditions: "Terms and Conditions",
+        lastMessages: "Last Messages",
+        language: "Language"
+    },
+    de: {
+        title: "Buttons verstecken",
+        explore: "Entdecken",
+        reels: "Reels",
+        create: "Erstellen",
+        more: "Mehr und Threads",
+        feed: "Feed",
+        suggestedUsers: "Vorgeschlagene Benutzer",
+        termsAndConditions: "Nutzungsbedingungen",
+        lastMessages: "Letzte Nachrichten",
+        language: "Sprache"
+    }
+};
+
+function setLanguage(lang) {
+    const texts = languages[lang];
+    document.getElementById('title').textContent = texts.title;
+    document.getElementById('explore-label').textContent = texts.explore;
+    document.getElementById('reels-label').textContent = texts.reels;
+    // document.getElementById('create-label').textContent = texts.create;
+    document.getElementById('more-label').textContent = texts.more;
+    document.getElementById('feed-label').textContent = texts.feed;
+    document.getElementById('suggested-users-label').textContent = texts.suggestedUsers;
+    document.getElementById('termsAndConditions-label').textContent = texts.termsAndConditions;
+    document.getElementById('lastMessages-label').textContent = texts.lastMessages;
+    document.querySelector('label[for="language-select"]').textContent = texts.language + ':';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const checkboxes = {
         explore: document.getElementById('explore'),
@@ -9,6 +50,15 @@ document.addEventListener('DOMContentLoaded', () => {
         termsAndConditions: document.getElementById('termsAndConditions'),
         lastMessages: document.getElementById('lastMessages')
     };
+
+    const languageSelect = document.getElementById('language-select');
+
+    // Load the saved language and set the dropdown
+    chrome.storage.local.get(['language'], (result) => {
+        const lang = result.language || 'en';
+        languageSelect.value = lang;
+        setLanguage(lang);
+    });
 
     // Load the saved settings and set the checkboxes
     chrome.storage.local.get(['buttons'], (result) => {
@@ -48,6 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    languageSelect.addEventListener('change', () => {
+        const selectedLang = languageSelect.value;
+        chrome.storage.local.set({ language: selectedLang }, () => {
+            setLanguage(selectedLang);
+        });
+    });
 
     checkboxes.explore.addEventListener('change', updateSettings);
     checkboxes.reels.addEventListener('change', updateSettings);

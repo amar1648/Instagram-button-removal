@@ -1,39 +1,77 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instagram Buttons</title>
     <style>
-        body { font-family: Arial, sans-serif; }
-        label { display: block; margin: 5px 0; }
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+        body { 
+            font-family: Arial, sans-serif; 
+            display: inline-block;
+            width: fit-content;
+            min-width: 150px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        h1 { margin-bottom: 10px; white-space: nowrap; }
+        .language-container { 
+            display: flex; 
+            align-items: center; 
+            margin: 10px 0; 
+            white-space: nowrap;
+        }
+        .language-container label { 
+            margin: 0 5px 0 0; 
+            white-space: nowrap; 
+        }
+        .language-container select { 
+            margin: 0; 
+        }
+        label { 
+            display: block; 
+            margin: 5px 0; 
+            white-space: nowrap; 
+        }
     </style>
 </head>
 <body>
-    <h1>Buttons deaktivieren</h1>
+    <h1 id="title">Hide Buttons</h1>
+    
+    <div class="language-container">
+        <label for="language-select" id="language-label">Language:</label>
+        <select id="language-select">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+        </select>
+    </div>
+    
     <label>
-        <input type="checkbox" id="explore" /> Entdecken
+        <input type="checkbox" id="explore" /> <span id="explore-label">Explore</span>
     </label>
     <label>
-        <input type="checkbox" id="reels" /> Reels
+        <input type="checkbox" id="reels" /> <span id="reels-label">Reels</span>
     </label>
     <!-- <label>
-        <input type="checkbox" id="create" /> Erstellen
+        <input type="checkbox" id="create" /> <span id="create-label">Create</span>
     </label> -->
     <label>
-        <input type="checkbox" id="more" /> Mehr und Threads
+        <input type="checkbox" id="more" /> <span id="more-label">More and Threads</span>
     </label>
     <label>
-        <input type="checkbox" id="feed" /> Feed
+        <input type="checkbox" id="feed" /> <span id="feed-label">Feed</span>
     </label>
     <label>
-        <input type="checkbox" id="suggested-users" /> Vorgeschlagene Benutzer
+        <input type="checkbox" id="suggested-users" /> <span id="suggested-users-label">Suggested Users</span>
     </label>
     <label>
-        <input type="checkbox" id="termsAndConditions" /> Nutzungsbedingungen
+        <input type="checkbox" id="termsAndConditions" /> <span id="termsAndConditions-label">Terms and Conditions</span>
     </label>
     <label>
-        <input type="checkbox" id="lastMessages" /> Letzte Nachrichten
+        <input type="checkbox" id="lastMessages" /> <span id="lastMessages-label">Last Messages</span>
     </label>
 
     <script src="popup.js"></script>
