@@ -11,16 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Load the saved settings and set the checkboxes
-    chrome.storage.sync.get(['buttons'], (result) => {
+    chrome.storage.local.get(['buttons'], (result) => {
         const buttons = result.buttons || {};
-        checkboxes.explore.checked = buttons.explore !== false;
-        checkboxes.reels.checked = buttons.reels !== false;
-        // checkboxes.create.checked = buttons.create !== false;
-        checkboxes.feed.checked = buttons.feed !== false;
-        checkboxes.suggestedUsers.checked = buttons.suggestedUsers !== false;
-        checkboxes.moreAndThreads.checked = buttons.moreAndThreads !== false;
-        checkboxes.termsAndConditions.checked = buttons.termsAndConditions !== false;
-        checkboxes.lastMessages.checked = buttons.lastMessages !== false;
+        checkboxes.explore.checked = buttons.explore === true;
+        checkboxes.reels.checked = buttons.reels === true;
+        // checkboxes.create.checked = buttons.create === true;
+        checkboxes.feed.checked = buttons.feed === true;
+        checkboxes.suggestedUsers.checked = buttons.suggestedUsers === true;
+        checkboxes.moreAndThreads.checked = buttons.moreAndThreads === true;
+        checkboxes.termsAndConditions.checked = buttons.termsAndConditions === true;
+        checkboxes.lastMessages.checked = buttons.lastMessages === true;
     });
 
     function updateSettings() {
@@ -35,10 +35,16 @@ document.addEventListener('DOMContentLoaded', () => {
             lastMessages: checkboxes.lastMessages.checked
         };
 
-        // Save the settings in Chrome Storage
-        chrome.storage.sync.set({ buttons }, () => {
+        // Save the settings in local storage for Firefox compatibility
+        chrome.storage.local.set({ buttons }, () => {
+            if (chrome.runtime.lastError) {
+                console.error('Storage save failed:', chrome.runtime.lastError.message);
+                return;
+            }
             chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-                chrome.tabs.sendMessage(tabs[0].id, { action: 'updateSettings', buttons });
+                if (tabs && tabs[0] && tabs[0].id != null) {
+                    chrome.tabs.sendMessage(tabs[0].id, { action: 'updateSettings', buttons });
+                }
             });
         });
     }

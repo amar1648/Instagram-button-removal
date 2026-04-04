@@ -1,8 +1,8 @@
 // Listener for messages from Popup or Content-Script
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'updateInstagramButtons') {
-      // Save the settings in Chrome Storage
-      chrome.storage.sync.set({
+      // Save the settings in local storage for Firefox compatibility
+      chrome.storage.local.set({
           instagramButtons: {
               hideExplore: message.hideExplore,
               hideReels: message.hideReels,

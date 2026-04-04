@@ -50,7 +50,7 @@ function hideInstagramButtons(buttonSettings) {
 }
 
 function applySettings() {
-    chrome.storage.sync.get(['buttons'], (result) => {
+    chrome.storage.local.get(['buttons'], (result) => {
         const buttons = result.buttons || {};
         hideInstagramButtons(buttons);
     });
