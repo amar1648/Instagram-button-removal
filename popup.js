@@ -39,6 +39,31 @@ function setLanguage(lang) {
     document.querySelector('label[for="language-select"]').textContent = texts.language + ':';
 }
 
+function updatePopupLayout(isMobile) {
+    document.querySelectorAll('.desktop-only-option').forEach((element) => {
+        element.style.display = isMobile ? 'none' : '';
+    });
+}
+
+function detectMobileContext(callback) {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        const activeTab = tabs && tabs[0];
+        if (!activeTab || activeTab.id == null) {
+            callback(false);
+            return;
+        }
+
+        chrome.tabs.sendMessage(activeTab.id, { action: 'getPageContext' }, (response) => {
+            if (chrome.runtime.lastError || !response) {
+                callback(false);
+                return;
+            }
+
+            callback(response.isMobileInstagramExperience === true);
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const checkboxes = {
         explore: document.getElementById('explore'),
@@ -52,6 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const languageSelect = document.getElementById('language-select');
+    updatePopupLayout(false);
+    detectMobileContext(updatePopupLayout);
 
     // Load the saved language and set the dropdown
     chrome.storage.local.get(['language'], (result) => {

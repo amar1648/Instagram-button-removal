@@ -41,6 +41,14 @@ function isMobileInstagramExperience() {
     return hostname === 'm.instagram.com' || window.matchMedia('(max-width: 768px)').matches;
 }
 
+function getPageContext() {
+    return {
+        isMobileInstagramExperience: isMobileInstagramExperience(),
+        hostname: window.location.hostname,
+        pathname: window.location.pathname
+    };
+}
+
 function isExploreRoute() {
     return window.location.pathname.startsWith('/explore');
 }
@@ -229,6 +237,11 @@ window.addEventListener('DOMContentLoaded', applySettings);
 window.addEventListener('load', applySettings);
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.action === 'getPageContext') {
+        sendResponse(getPageContext());
+        return;
+    }
+
     if (message.action === 'updateSettings') {
         updateHideStyles(message.buttons);
         hideInstagramButtons(message.buttons);
